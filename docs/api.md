@@ -1,5 +1,5 @@
 # Contract v1.0 — team baseline
-A (rukasa060417) drafts shared DTOs and examples; B (Gaoyuan109) reviews. No claim that B has already approved changes. Preserve this baseline unless a reviewed PR changes both documentation and tests.
+The shared DTOs and examples were reviewed in [PR #8](https://github.com/QiuYinuo/reading-list-team/pull/8). Preserve this baseline unless a reviewed PR updates both the documentation and tests.
 
 Default server port 8000. CLI configurable --server URL default http://localhost:8000. DTO module shared must not depend on server or database.
 
@@ -19,6 +19,36 @@ Book: positive server-assigned id (never reused), nonblank title/author, positiv
 PATCH accepts title,author,pages,read,priority,planned,rating. Omitted means unchanged; explicit null only clears planned/rating. Unknown fields, null for other fields or id/status updates return 400. Validate before atomic update. Recommendation: priority descending, planned date ascending, undated last, ID ascending; exclude finished.
 
 Error JSON {"code":"VALIDATION_ERROR","message":"Read pages must not exceed total pages."}; malformed input 400, missing 404, internal 500 without stack traces. Client handles non-JSON errors and 204 safely. CLI exits 0 success, 2 invalid input/business error, 3 network/timeout/server failure; errors stderr,results stdout; help independent of server.
+
+## Run the backend
+
+Set `JAVA_HOME` to JDK 17 and run `./gradlew :server:run` from the repository root. On Windows PowerShell use `.\gradlew.bat :server:run`.
+
+| Environment variable | Default | Purpose |
+|---|---|---|
+| `READING_LIST_PORT` | `8000` | HTTP port, from 1 through 65535 |
+| `READING_LIST_HOST` | `0.0.0.0` | HTTP bind address. Use `127.0.0.1` for loopback only. |
+| `READING_LIST_DB` | `data/reading-list.db` | SQLite file, relative to the working directory or an absolute path |
+
+The server creates the database directory and initializes its schema on startup. Keep the same database path across restarts to retain books. Deleting a book does not make its ID available again.
+
+```sh
+curl -fsS http://127.0.0.1:8000/health
+curl -fsS -H 'Content-Type: application/json' -d '{"title":"Moon Archive","author":"River Quill","pages":120}' http://127.0.0.1:8000/books
+curl -fsS 'http://127.0.0.1:8000/books?q=archive&status=unread'
+```
+
+For `GET /books`, `q` is a literal, case-insensitive substring and `status` can be `unread`, `reading` or `finished`. Both predicates apply when supplied together. The list is ordered by ID. Omit `q` to list without a keyword. Blank `q`, duplicate query parameters, unknown query parameters and invalid status values return `400`.
+
+| HTTP status | JSON `code` | Examples |
+|---|---|---|
+| `400` | `VALIDATION_ERROR` | Invalid ID or limit, invalid JSON, unsupported field, invalid calendar date, or progress outside the merged book's total pages |
+| `404` | `NOT_FOUND` | Unknown book ID or route |
+| `500` | `INTERNAL_ERROR` | Unexpected server or storage failure. Details go to the server log. |
+
+An ID must be positive and fit a signed 64-bit integer. Page counts and the recommendation limit must fit a signed 32-bit integer. JSON integer fields use number tokens, and `planned` uses a calendar date in `YYYY-MM-DD` form. PATCH reads the current book within a SQLite write transaction, validates the fully merged fields, and writes the result atomically.
+
+Run `./gradlew :server:test` for server tests, or `./gradlew :server:test --tests '*ApiContractTest'` for the live HTTP contract tests. They bind an ephemeral loopback port and use temporary SQLite databases.
 
 ## Shared DTO usage
 
