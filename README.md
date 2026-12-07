@@ -18,3 +18,10 @@ Read docs/api.md first. A drafts DTOs; B reviews before parallel implementation.
 Tag-based executable release, integration tests, performance evidence and final English Markdown/PDF report are required later; do not tag this scaffold as the final assessment release.
 
 AI tools assisted with bootstrap configuration and documentation. Reused Gradle Wrapper originates from QiuYinuo/reading-list-ca1 v1.0.0.
+
+## Team delivery links
+- [Project board](https://github.com/users/QiuYinuo/projects/1)
+- [Assigned work and acceptance criteria](https://github.com/QiuYinuo/reading-list-team/issues)
+- [Coordinator checklist](docs/coordinator-checklist.md)
+
+The board records planned owners while invitations are pending. Todo means work is not verified; In Progress does not mean completed.
