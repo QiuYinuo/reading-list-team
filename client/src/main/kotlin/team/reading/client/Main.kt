@@ -1,5 +1,11 @@
 package team.reading.client
 
-fun main() {
-    println("client scaffold: business implementation assigned to the module owner.")
+import kotlinx.coroutines.runBlocking
+import kotlin.system.exitProcess
+
+fun main(args: Array<String>) {
+    val result = runBlocking { runCli(args.toList()) }
+    if (result.output.isNotEmpty()) println(result.output)
+    if (result.error.isNotEmpty()) System.err.println(result.error)
+    exitProcess(result.exitCode)
 }
