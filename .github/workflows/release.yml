@@ -35,7 +35,7 @@ jobs:
           if-no-files-found: error
   publish:
     # Manual runs validate packaging only and never create a Release.
-    if: startsWith(github.ref, 'refs/tags/')
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     needs: package
     runs-on: ubuntu-latest
     permissions:
