@@ -19,3 +19,53 @@ Book: positive server-assigned id (never reused), nonblank title/author, positiv
 PATCH accepts title,author,pages,read,priority,planned,rating. Omitted means unchanged; explicit null only clears planned/rating. Unknown fields, null for other fields or id/status updates return 400. Validate before atomic update. Recommendation: priority descending, planned date ascending, undated last, ID ascending; exclude finished.
 
 Error JSON {"code":"VALIDATION_ERROR","message":"Read pages must not exceed total pages."}; malformed input 400, missing 404, internal 500 without stack traces. Client handles non-JSON errors and 204 safely. CLI exits 0 success, 2 invalid input/business error, 3 network/timeout/server failure; errors stderr,results stdout; help independent of server.
+
+## Shared DTO usage
+
+The `team.reading` package in `shared/` defines the v1.0 request and response models. `Book.id` and the statistics counters use Kotlin `Long` and are encoded as JSON integers. Page counts, priority, and rating use `Int`. `Book.planned` and `Book.rating` are present with JSON `null` when they have no value.
+
+The module pins `kotlinx-serialization-json` to 1.9.0 and uses the serialization plugin matching Kotlin 2.2.21. [Kotlin serialization documentation](https://kotlinlang.org/docs/serialization.html)
+
+Send POST and PATCH bodies as `application/json`. The examples use fictional book records.
+
+`POST /books` request:
+
+```json
+{"title":"Moon Archive","author":"River Quill","pages":120}
+```
+
+`201 Created` response:
+
+```json
+{"id":1,"title":"Moon Archive","author":"River Quill","pages":120,"read":0,"priority":3,"planned":null,"rating":null,"status":"unread"}
+```
+
+`PATCH /books/1` request to set progress and clear the planned date. The omitted rating keeps its current value.
+
+```json
+{"read":30,"planned":null}
+```
+
+Build that body with `BookPatch(read = PatchField.SetTo(30), planned = PatchField.SetTo(null)).toJson()`. A default `BookPatch()` serializes to `{}`. An empty PATCH keeps every field unchanged. The response still includes the full updated `Book`.
+
+`GET /statistics` returns four integer counters, including zero counters for an empty list.
+
+```json
+{"books":1,"finished":0,"readPages":30,"totalPages":120}
+```
+
+## Client command mapping for review
+
+| CLI command | HTTP call |
+|---|---|
+| `add` | `POST /books` |
+| `list` | `GET /books`, with optional `status` |
+| `show` | `GET /books/{id}` |
+| `edit` | `PATCH /books/{id}`, sending the fields supplied by the caller |
+| `progress` | `PATCH /books/{id}`, setting `read` |
+| `rate` | `PATCH /books/{id}`, setting or clearing `rating` |
+| `remove` | `DELETE /books/{id}`, expecting `204` |
+| `search` | `GET /books`, sending `q` and optional `status` |
+| `next` | `GET /recommendations`, with optional `limit` |
+| `stats` | `GET /statistics` |
+| `help` | Displays local help |
