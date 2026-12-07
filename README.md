@@ -8,9 +8,9 @@ This is an initial buildable scaffold, not the finished assessed application. Se
 - Gaoyuan109 (B): CLI, HTTP integration and error handling, client and integration tests.
 
 ## Fixed toolchain
-JDK17, Gradle8.14 (committed checksum-pinned Wrapper), Kotlin2.2.21, Ktor3.3.1, SQLite JDBC3.50.3.0, JUnit5.13.4, detekt1.23.8. Ktor3.3.1 uses Kotlin2.2.20 upstream; the team uses its2.2.21 patch release. References: https://ktor.io/docs/releases.html and https://kotlinlang.org/docs/gradle-configure-project.html
+JDK 17, Gradle 8.14 (committed checksum-pinned Wrapper), Kotlin 2.2.21, Ktor 3.3.1, SQLite JDBC 3.50.3.0, JUnit 5.13.4, detekt 1.23.8. Ktor 3.3.1 uses Kotlin 2.2.20 upstream; the team uses its 2.2.21 patch release. References: https://ktor.io/docs/releases.html and https://kotlinlang.org/docs/gradle-configure-project.html
 
-Set JAVA_HOME to JDK17, then run `./gradlew clean build`. Windows uses `gradlew.bat`. Module commands: `./gradlew :server:test`, `./gradlew :client:test`, `./gradlew :shared:test`, `./gradlew :server:run`, `./gradlew :client:run`. Gradle build includes default detekt analysis. Initial shared contract smoke test proves test wiring only; it does not demonstrate API functionality.
+Set JAVA_HOME to JDK 17, then run `./gradlew clean build`. Windows uses `gradlew.bat`. Module commands: `./gradlew :server:test`, `./gradlew :client:test`, `./gradlew :shared:test`, `./gradlew :server:run`, `./gradlew :client:run`. Gradle build includes default detekt analysis. Initial shared contract smoke test proves test wiring only; it does not demonstrate API functionality.
 
 ## Working agreement
 Read docs/api.md first. A drafts DTOs; B reviews before parallel implementation. Work on feature branches and open PRs, never push directly to main. A reviews B, B reviews QiuYinuo, QiuYinuo reviews A. Required CI must pass. Keep actual dated decisions and contributions in docs/development-log.md. No generated binaries, credentials or real databases in Git.
