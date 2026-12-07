@@ -26,6 +26,8 @@ Use the installed launcher when checking the program's exit code; Gradle reports
 
 `--server URL` can appear before or after the command. It defaults to `http://localhost:8000`, accepts HTTP(S), and may include an API path prefix. Credentials, query strings and fragments are rejected. Option values are separate arguments (`--pages 80`, not `--pages=80`); quote text containing spaces. Duplicate/unknown options and extra positional arguments are rejected. Book IDs are positive 64-bit integers.
 
+An option that takes a value consumes the next argument even when that value starts with `--`. For example, `add --title "--help" --author "Mira Reed" --pages 120` sends POST /books with the literal title `--help`. Only a `--help` argument parsed as an option (such as `add --help`) displays local help; a field value does not trigger it. The `help` command also remains offline.
+
 | Command | Example | HTTP operation |
 |---|---|---|
 | add | `add --title "Paper Tides" --author "Mira Reed" --pages 80` | POST /books; 201 Book |
@@ -73,6 +75,8 @@ The CIO client has a 3-second connection timeout and 10-second request/socket ti
 
 `CliParserTest` checks command mapping, PATCH omission/null/zero, IDs, dates, flags, server options and invalid input without networking. `ReadingClientTest` uses Ktor MockEngine to check shared DTO decoding, statuses, empty/non-JSON responses and injected connection/timeout failures. `LoopbackHttpTest` uses the production CIO client against a temporary local JDK HTTP server to verify encoded Unicode/special-character queries, HTTP methods, JSON content types/bodies and a real bodyless 204.
 
-These tests do not prove A's backend, SQLite persistence, recommendations or business rules. Full HTTP integration against the implemented backend and restart persistence remain follow-up work. This client branch depends on the shared DTO contract drafted in PR #8; coordinator confirmation/merge of that contract remains required before final integration.
+`HelpArgumentRegressionTest` verifies with a real loopback HTTP server that a title of `--help` sends exactly one POST containing that title, author and pages. Offline help variants and a numeric field containing `--help` are also covered, so field values cannot silently select help.
+
+These tests do not prove A's backend, SQLite persistence, recommendations or business rules. Full HTTP integration against the implemented backend and restart persistence remain follow-up work. The shared DTO contract in [PR #8](https://github.com/QiuYinuo/reading-list-team/pull/8) has been merged into main (merge commit `30c9a23`). This client branch includes that latest main; final integration still requires A's implemented backend.
 
 Codex assisted with the implementation, tests and documentation. Actual validation results are recorded in the development log and PR.

@@ -50,11 +50,11 @@ suspend fun runCli(args: List<String>, clientFactory: () -> HttpClient = ::creat
 }
 
 private fun isHelp(args: List<String>): Boolean {
-    if (args.isEmpty() || "--help" in args) return true
     val options = readOptions(args)
-    val help = options.positional == listOf("help")
-    if (help) options.allow()
-    return help
+    val helpOption = "help" in options.values
+    val helpCommand = options.positional == listOf("help")
+    if (helpCommand && !helpOption) options.allow()
+    return args.isEmpty() || helpOption || helpCommand
 }
 
 suspend fun executeCall(client: HttpClient, call: ApiCall): CliResult = try {

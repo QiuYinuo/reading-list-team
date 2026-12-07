@@ -40,7 +40,7 @@ internal data class CliOptions(val positional: List<String>, val values: Map<Str
     }
 }
 
-private val flagOptions = setOf("clear-planned", "clear-rating")
+private val flagOptions = setOf("help", "clear-planned", "clear-rating")
 
 internal fun readOptions(args: List<String>): CliOptions {
     val positional = mutableListOf<String>()
@@ -54,7 +54,7 @@ internal fun readOptions(args: List<String>): CliOptions {
             val key = token.removePrefix("--")
             require(key.isNotEmpty() && key !in values) { "Invalid or duplicate option: $token." }
             values[key] = if (key in flagOptions) "true" else {
-                require(index < args.size && !args[index].startsWith("--")) { "Missing value for $token." }
+                require(index < args.size) { "Missing value for $token." }
                 args[index++]
             }
         }

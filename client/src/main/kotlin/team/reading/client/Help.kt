@@ -19,7 +19,8 @@ val HELP = """
     stats
     help                                No server connection needed
 
-    Quote values containing spaces. Use --help for local help.
+    Quote values containing spaces. Use standalone --help for local help.
+    Value options consume the next argument, including a literal --help value.
     Omitted edit fields stay unchanged; clear flags send explicit JSON null.
     Results: stdout. Errors: stderr. Exit codes: 0 success, 2 input/business
     error, 3 network/timeout/server or response failure. Request timeout: 10s.

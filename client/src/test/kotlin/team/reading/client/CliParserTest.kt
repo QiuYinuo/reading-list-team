@@ -67,6 +67,7 @@ class CliParserTest {
             listOf("stats", "--server", "http://example.test?token=x"),
             listOf("stats", "--server", "http://user:pass@example.test"),
             listOf("stats", "--server", "http://example.test:99999"),
+            listOf("progress", "1", "--read", "--help"),
         )
         for (args in invalid) {
             val result = runCli(args) { error("Invalid input must not contact the server") }
@@ -79,6 +80,8 @@ class CliParserTest {
     @Test
     fun `help needs no client even with an unavailable server`() = runBlocking {
         val examples = listOf(emptyList(), listOf("help"), listOf("--help"),
+            listOf("add", "--help"), listOf("list", "--help"),
+            listOf("--server", "http://localhost:1", "--help"),
             listOf("--server", "http://localhost:1", "help"))
         for (args in examples) {
             val result = runCli(args) { error("Help must stay offline") }
