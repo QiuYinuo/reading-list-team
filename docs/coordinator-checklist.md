@@ -27,7 +27,7 @@ Owner: QiuYinuo. Date: 2026-12-07.
 - [ ] Review A's performance dataset, repeated measurements, change and limitations.
 
 ## 3. Release gate
-- [ ] Add and review a tag-triggered workflow that reruns build/tests/static analysis, packages executable artifacts and publishes generated release notes.
+- [ ] Review and merge the prepared tag-triggered release workflow; verify its first real release after implementation is complete.
 - [ ] Document exact artifact startup commands and supported configuration after A/B implementation is available.
 - [ ] Test the downloaded artifact on a clean directory without Gradle source checkout.
 - [ ] Confirm all business acceptance issues are complete before selecting a final version tag.
