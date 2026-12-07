@@ -50,6 +50,8 @@ An ID must be positive and fit a signed 64-bit integer. Page counts and the reco
 
 Run `./gradlew :server:test` for server tests, or `./gradlew :server:test --tests '*ApiContractTest'` for the live HTTP contract tests. They bind an ephemeral loopback port and use temporary SQLite databases.
 
+Ktor StatusPages formats validation, missing-record and unexpected errors. SQLite uses parameterized queries and `INTEGER PRIMARY KEY AUTOINCREMENT` to preserve server-assigned IDs. The service stores original book text alongside lowercase search keys and derives reading status from progress. [Ktor StatusPages reference](https://ktor.io/docs/server-status-pages.html) · [SQLite AUTOINCREMENT reference](https://www.sqlite.org/autoinc.html)
+
 ## Shared DTO usage
 
 The `team.reading` package in `shared/` defines the v1.0 request and response models. `Book.id` and the statistics counters use Kotlin `Long` and are encoded as JSON integers. Page counts, priority, and rating use `Int`. `Book.planned` and `Book.rating` are present with JSON `null` when they have no value.

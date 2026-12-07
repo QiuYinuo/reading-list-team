@@ -20,6 +20,7 @@ internal class Database(path: Path) {
         connect().use { connection ->
             connection.createStatement().use { statement ->
                 statement.executeUpdate(CREATE_BOOKS)
+                statement.executeUpdate(CREATE_RECOMMENDATION_INDEX)
             }
         }
     }

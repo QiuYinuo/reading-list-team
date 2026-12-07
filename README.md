@@ -2,6 +2,8 @@
 
 The project provides a Kotlin REST service backed by SQLite and an HTTP command-line client. See [docs/api.md](docs/api.md) for server setup and the v1.0 contract, and [docs/client.md](docs/client.md) for CLI commands.
 
+The [performance report](docs/performance.md) records the SQLite recommendation benchmark and links to its raw measurements.
+
 ## Team
 - QiuYinuo: repository, build, CI/CD, integration and report coordination.
 - rukasa060417 (A): server, SQLite, shared DTO draft, API and performance documentation.

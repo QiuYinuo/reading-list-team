@@ -77,6 +77,6 @@ The CIO client has a 3-second connection timeout and 10-second request/socket ti
 
 `HelpArgumentRegressionTest` verifies with a real loopback HTTP server that a title of `--help` sends exactly one POST containing that title, author and pages. Offline help variants and a numeric field containing `--help` are also covered, so field values cannot silently select help.
 
-These tests do not prove A's backend, SQLite persistence, recommendations or business rules. Full HTTP integration against the implemented backend and restart persistence remain follow-up work. The shared DTO contract in [PR #8](https://github.com/QiuYinuo/reading-list-team/pull/8) has been merged into main (merge commit `30c9a23`). This client branch includes that latest main; final integration still requires A's implemented backend.
+The shared DTO contract in [PR #8](https://github.com/QiuYinuo/reading-list-team/pull/8) was merged at `30c9a23`. A separate packaged smoke test used this CLI against the actual Ktor server and a temporary SQLite database. It checked `add`, `progress`, `show` after a server restart, `search`, `next`, `stats`, `remove`, and ID non-reuse. The [development log](development-log.md) records the run. Server business and error scenarios are covered by the tests described in [the API documentation](api.md).
 
 Codex assisted with the implementation, tests and documentation. Actual validation results are recorded in the development log and PR.

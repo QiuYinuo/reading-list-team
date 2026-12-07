@@ -40,11 +40,11 @@ private fun benchmarkDatasets(directory: Path, raw: BufferedWriter) {
 }
 
 private fun benchmark(connection: Connection, rows: Int, raw: BufferedWriter) {
+    connection.createStatement().use { it.executeUpdate("DROP INDEX IF EXISTS $RECOMMENDATION_INDEX") }
     connection.prepareStatement(SEED).use { statement ->
         statement.setInt(1, rows)
         check(statement.executeUpdate() == rows)
     }
-    connection.createStatement().use { it.executeUpdate("DROP INDEX IF EXISTS $RECOMMENDATION_INDEX") }
     val baseline = measure(connection, rows, "baseline", raw)
     connection.createStatement().use { it.executeUpdate(CREATE_RECOMMENDATION_INDEX) }
     val indexed = measure(connection, rows, "indexed", raw)
