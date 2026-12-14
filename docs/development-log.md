@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-14
+
+Member A fetched `origin/main` at `1a54a35`, the merge of PR #10, and prepared the backend handoff on `docs/backend-handoff`. A full Temurin `17.0.21.1+2` JDK and the Gradle 8.14 Wrapper completed `gradlew.bat --no-daemon --offline clean build :server:installDist :client:installDist --console=plain` in 37 seconds. Detekt and all 31 tests passed, and both distributions were installed. Verified both Windows launchers and reran the three integration scenarios authored by B in PR #11 against the packaged client and server. Recomputed the tables from the existing 800 benchmark samples. Codex assisted with verification and documentation. See the [backend runbook](backend-runbook.md) and [English report notes](backend-report.md).
+
 ## 2026-12-07
 Established separate CA2 repository, module boundaries and fixed build dependencies. Reused the verified Gradle8.14 wrapper from CA1. Business implementation remains assigned to the teammates; initial smoke testing only validates bootstrap wiring.
 
