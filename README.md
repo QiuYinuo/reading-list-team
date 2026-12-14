@@ -1,8 +1,8 @@
 # Reading List Service
 
-The project provides a Kotlin REST service backed by SQLite and an HTTP command-line client. See [docs/api.md](docs/api.md) for server setup and the v1.0 contract, and [docs/client.md](docs/client.md) for CLI commands.
+The project provides a Kotlin REST service backed by SQLite and an HTTP command-line client. See the [backend runbook](docs/backend-runbook.md) for setup and integration, the [v1.0 contract](docs/api.md) for HTTP behavior, and the [CLI guide](docs/client.md) for client commands.
 
-The [performance report](docs/performance.md) records the SQLite recommendation benchmark and links to its raw measurements.
+The [backend design and verification notes](docs/backend-report.md) summarize Member A's work. The [performance report](docs/performance.md) records the SQLite recommendation benchmark and links to its raw measurements.
 
 ## Team
 - QiuYinuo: repository, build, CI/CD, integration and report coordination.

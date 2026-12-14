@@ -22,15 +22,7 @@ Error JSON {"code":"VALIDATION_ERROR","message":"Read pages must not exceed tota
 
 ## Run the backend
 
-Set `JAVA_HOME` to JDK 17 and run `./gradlew :server:run` from the repository root. On Windows PowerShell use `.\gradlew.bat :server:run`.
-
-| Environment variable | Default | Purpose |
-|---|---|---|
-| `READING_LIST_PORT` | `8000` | HTTP port, from 1 through 65535 |
-| `READING_LIST_HOST` | `0.0.0.0` | HTTP bind address. Use `127.0.0.1` for loopback only. |
-| `READING_LIST_DB` | `data/reading-list.db` | SQLite file, relative to the working directory or an absolute path |
-
-The server creates the database directory and initializes its schema on startup. Keep the same database path across restarts to retain books. Deleting a book does not make its ID available again.
+See the [backend runbook](backend-runbook.md) for JDK 17, environment variables, database paths, and start and stop commands on macOS, Linux, and Windows. The examples below use the default port.
 
 ```sh
 curl -fsS http://127.0.0.1:8000/health
