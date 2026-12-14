@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -16,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 ROOT = Path(__file__).resolve().parents[1]
 JAVA = str(Path(os.environ['JAVA_HOME']) / 'bin/java') if os.environ.get('JAVA_HOME') else 'java'
 HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+REPORT_DIRECTORY = ROOT / 'client/build/reports/backend-integration'
 
 
 def jar(module):
@@ -34,13 +36,23 @@ class BackendIntegration(unittest.TestCase):
         self.workspace = tempfile.TemporaryDirectory(prefix='reading-integration-')
         self.addCleanup(self.workspace.cleanup)
         self.directory = Path(self.workspace.name)
+        self.evidence = REPORT_DIRECTORY / self._testMethodName
+        self.evidence.mkdir(parents=True, exist_ok=True)
+        self.transcript = self.evidence / 'commands.jsonl'
+        self.transcript.write_text('', encoding='utf-8')
         self.port = free_port()
         self.url = f'http://127.0.0.1:{self.port}'
         self.server = None
         self.log = open(self.directory / 'server.log', 'wb')
         self.addCleanup(self.log.close)
         self.addCleanup(self.stop)
+        self.addCleanup(self.save_log)
         self.start()
+
+    def save_log(self):
+        self.stop()
+        self.log.flush()
+        shutil.copyfile(self.directory / 'server.log', self.evidence / 'server.log')
 
     def start(self):
         environment = os.environ.copy()
@@ -78,6 +90,9 @@ class BackendIntegration(unittest.TestCase):
         result = subprocess.run([JAVA, '-Dfile.encoding=UTF-8', '-jar', str(jar('client')), '--server', server or self.url, *args],
                                 cwd=self.directory, env=environment, capture_output=True,
                                 encoding='utf-8', timeout=20)
+        with self.transcript.open('a', encoding='utf-8') as record:
+            record.write(json.dumps(dict(args=args, exit=result.returncode, stdout=result.stdout,
+                                        stderr=result.stderr), ensure_ascii=False) + '\n')
         self.assertEqual(code, result.returncode, (args, result.stdout, result.stderr))
         if code:
             self.assertEqual('', result.stdout)
@@ -198,6 +213,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--report', type=Path, required=True)
     options = parser.parse_args()
+    REPORT_DIRECTORY = options.report.resolve().parent
     options.report.parent.mkdir(parents=True, exist_ok=True)
     with options.report.open('w', encoding='utf-8') as report:
         class Tee:

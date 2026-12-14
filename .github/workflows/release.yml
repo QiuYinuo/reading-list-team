@@ -22,6 +22,16 @@ jobs:
         run: git merge-base --is-ancestor HEAD origin/main
       - name: Build, test, analyse and package
         run: ./gradlew clean build :server:distZip :client:distZip
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate actual backend integration
+        run: ./gradlew :client:backendIntegrationTest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-verification-reports
+          path: '**/build/reports/'
       - name: Collect artifacts and checksums
         run: |
           mkdir release-assets

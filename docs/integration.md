@@ -1,6 +1,6 @@
 # Actual backend integration — Issue #4
 
-The suite starts A's actual Netty server as a separate JVM with an isolated SQLite file and invokes the installed client JAR in a new process for each command. The baseline is `feature/server-api` at `8631b54` (PR #10, not yet merged when this work began). Merge that backend before retargeting this integration PR to main.
+The suite starts A's actual Netty server as a separate JVM with an isolated SQLite file and invokes the installed client JAR in a new process for each command. The branch was synchronized with main `1a54a35`, which merges PR #10 (A's service at `8631b54`); PR #9 is also merged. The integration PR targets main.
 
 ## Reproduce
 
@@ -16,7 +16,7 @@ Windows uses `gradlew.bat`. To select Python explicitly:
 .\gradlew.bat clean build :client:backendIntegrationTest '-PintegrationPython=C:/path/to/python.exe'
 ```
 
-The task depends on both installDist tasks and runs `scripts/integration_test.py`. Report: `client/build/reports/backend-integration/results.txt`. CI installs Python 3.12, executes this task after clean build, and uploads the report with other verification reports even on failure. Outside CI, explicitly request this separate task.
+The task depends on both installDist tasks and runs `scripts/integration_test.py`. Report: `client/build/reports/backend-integration/results.txt`. Each scenario also saves server.log and commands.jsonl with exact CLI arguments, output and exit status. CI and release packaging install Python 3.12, execute this task after the normal build, and upload reports even on failure. A failing integration task blocks release publication. Outside CI, explicitly request this separate task. No tag or final Release was created.
 
 ## Automated operations
 
@@ -41,3 +41,9 @@ Direct runner: 3 scenarios passed in 25.910s. Gradle task: 3 scenarios passed in
 An initial Unicode check exposed Windows output encoding mismatch; explicit JVM UTF-8 corrected the runner. Full-build attempts failed during JUnit temporary-directory cleanup in the local sandbox (AccessDeniedException, 11 of A's 14 server tests reported failures). A local, uncommitted Gradle init script redirecting java.io.tmpdir did not resolve that cleanup restriction. The full build is therefore NOT recorded as passing. Client/shared tests, compilation and Detekt passed, and the real-process integration task passed. Backend source and assertions were not altered or skipped; ordinary Linux CI still needs to verify the full build.
 
 This is functional evidence, not a load or arbitrary-concurrency claim. A's performance measurements remain separate. Codex assisted with automation and this operation record.
+
+## Report evidence
+
+![Actual local integration run](evidence/integration-2026-12-14/run.png)
+
+Figure 1. Browser capture of the actual saved runner output on 2026-12-14: all three real-process integration scenarios passed in 26.732 seconds against main baseline 1a54a35. The page reproduces results.txt verbatim; it is not a terminal screenshot. Full-build limitations are shown separately. Adjacent commands.jsonl files retain each real CLI invocation, exit code, stdout and stderr; server.log files retain the corresponding real backend output. Temporary databases were cleaned up.
