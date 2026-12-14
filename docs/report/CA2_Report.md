@@ -2,7 +2,7 @@
 
 Software Development Tools | CA2 | NUIST-SETU Joint Programme
 
-Coordinator: QiuYinuo, Student ID 202583930015. Backend member: rukasa060417. Client member: Gaoyuan109. The latter two members' registered names and student IDs must be supplied before submission.
+Coordinator: QiuYinuo, Student ID 202583930015. Backend member: XiaMingke, Student ID 202583930024 (rukasa060417). Client member: Gaoyuan, Student ID 202583930003 (Gaoyuan109).
 
 Report date: 14 December 2026. Review edition: software verification is complete for the integrated branch; final release publication and downloaded-release acceptance are pending. This edition is not a claim that a final release exists.
 
@@ -60,9 +60,9 @@ The coordinator independently reproduced the direction of the improvement on mac
 
 QiuYinuo coordinated repository setup, the task board, protected-main policy, pinned build configuration, CI and release preparation. Coordinator work also included independent reviews, local verification, conflict resolution retaining both contributors' records, and assembling this report. PR #7 contains delivery preparation; later finalization changes require another member's review.
 
-rukasa060417 delivered the shared contract in PR #8 and backend, SQLite tests and performance evidence in PR #10. PR #12 adds operating instructions and backend report notes. A reviewed the client correction and B's real-process suite. Registered name and student ID are still required for the final contribution statement.
+rukasa060417 delivered the shared contract in PR #8 and backend, SQLite tests and performance evidence in PR #10. PR #12 adds operating instructions and backend report notes. A reviewed the client correction and B's real-process suite. Member identity: XiaMingke, 202583930024.
 
-Gaoyuan109 delivered the client in PR #9, corrected the help/value defect, and provided real integration automation and evidence in PR #11. B reviewed the shared contract and coordinator release configuration. Registered name and student ID are still required for the final contribution statement.
+Gaoyuan109 delivered the client in PR #9, corrected the help/value defect, and provided real integration automation and evidence in PR #11. B reviewed the shared contract and coordinator release configuration. Member identity: Gaoyuan, 202583930003.
 
 The repository records real work on December 7 and December 14 rather than inventing earlier weekly meetings. The brief requests weekly project records; the available evidence should not be represented as a full semester of weekly activity. Codex assisted all three workstreams with implementation, tests, review, execution and documentation. Contributions above describe responsibility supported by PR records, not claims that all source was written without assistance. Each student must understand and explain the submitted work during the live assessment.
 
