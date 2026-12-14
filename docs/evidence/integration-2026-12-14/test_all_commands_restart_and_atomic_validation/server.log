@@ -1,0 +1,9 @@
+14:37:44.631 INFO  io.ktor.server.Application - Autoreload is disabled because the development mode is off.
+14:37:44.945 INFO  io.ktor.server.Application - Application started in 0.451 seconds.
+14:37:45.189 INFO  io.ktor.server.Application - Responding at http://127.0.0.1:54434
+14:37:53.453 INFO  io.ktor.server.Application - Autoreload is disabled because the development mode is off.
+14:37:53.748 INFO  io.ktor.server.Application - Application started in 0.443 seconds.
+14:37:53.999 INFO  io.ktor.server.Application - Responding at http://127.0.0.1:54434
+14:37:59.840 INFO  io.ktor.server.Application - Autoreload is disabled because the development mode is off.
+14:38:00.124 INFO  io.ktor.server.Application - Application started in 0.418 seconds.
+14:38:00.372 INFO  io.ktor.server.Application - Responding at http://127.0.0.1:54434

@@ -80,3 +80,5 @@ The CIO client has a 3-second connection timeout and 10-second request/socket ti
 The shared DTO contract in [PR #8](https://github.com/QiuYinuo/reading-list-team/pull/8) was merged at `30c9a23`. A separate packaged smoke test used this CLI against the actual Ktor server and a temporary SQLite database. It checked `add`, `progress`, `show` after a server restart, `search`, `next`, `stats`, `remove`, and ID non-reuse. The [development log](development-log.md) records the run. Server business and error scenarios are covered by the tests described in [the API documentation](api.md).
 
 Codex assisted with the implementation, tests and documentation. Actual validation results are recorded in the development log and PR.
+
+Issue #4 adds repeatable real backend integration for all commands, SQLite restart persistence and error scenarios through `:client:backendIntegrationTest`. See [operations, cleanup and actual evidence](integration.md). This runs A's PR #10 service, not MockEngine.
