@@ -7,7 +7,7 @@ The suite starts A's actual Netty server as a separate JVM with an isolated SQLi
 Requirements: JDK 17, Python 3.10+ (standard library only), committed Gradle 8.14 Wrapper. Kotlin 2.2.21 and Ktor 3.3.1 remain unchanged.
 
 ```sh
-./gradlew clean build :client:backendIntegrationTest
+./gradlew clean build :client:backendIntegrationTest -PintegrationPython=python3
 ```
 
 Windows uses `gradlew.bat`. To select Python explicitly:
@@ -47,3 +47,7 @@ This is functional evidence, not a load or arbitrary-concurrency claim. A's perf
 ![Actual local integration run](evidence/integration-2026-12-14/run.png)
 
 Figure 1. Browser capture of the actual saved runner output on 2026-12-14: all three real-process integration scenarios passed in 26.732 seconds against main baseline 1a54a35. The page reproduces results.txt verbatim; it is not a terminal screenshot. Full-build limitations are shown separately. Adjacent commands.jsonl files retain each real CLI invocation, exit code, stdout and stderr; server.log files retain the corresponding real backend output. Temporary databases were cleaned up.
+
+## Coordinator verification on macOS, 2026-12-14
+
+After synchronization with the backend handoff, JDK 17.0.17 and Gradle 8.14 completed clean build and backendIntegrationTest with -PintegrationPython=python3. All 31 project tests and Detekt passed; three real-process scenarios passed in 17.051 seconds. The first attempt could not find the command python; selecting python3 resolved interpreter discovery. The earlier Windows sandbox failure remains an actual historical result. Linux CI passed for the original PR head; current merge checks are verified separately.
