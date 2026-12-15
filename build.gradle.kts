@@ -2,7 +2,7 @@ plugins {
  kotlin("jvm") version "2.2.21" apply false
  id("io.gitlab.arturbosch.detekt") version "1.23.8" apply false
 }
-allprojects { group = "team.reading"; version = "0.1.0-SNAPSHOT"; repositories { mavenCentral() } }
+allprojects { group = "team.reading"; version = "1.0.0"; repositories { mavenCentral() } }
 subprojects {
  apply(plugin = "org.jetbrains.kotlin.jvm")
  apply(plugin = "io.gitlab.arturbosch.detekt")
